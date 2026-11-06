@@ -1,0 +1,117 @@
+/* Cartagena Independence & Carnaval Edition (11 de Noviembre) */
+
+html.cartagena-mode #hero {
+  background:
+    radial-gradient(circle 520px at 50% 48%, rgba(250, 204, 21, 0.22) 0%, rgba(16, 185, 129, 0.14) 42%, rgba(225, 29, 72, 0.14) 70%, transparent 90%),
+    radial-gradient(ellipse 95% 50% at 50% 100%, rgba(225, 29, 72, 0.18) 0%, rgba(250, 204, 21, 0.10) 48%, transparent 78%),
+    #0b0b0f !important;
+}
+
+html.cartagena-mode:not(.dark) #hero {
+  background:
+    radial-gradient(circle 520px at 50% 48%, rgba(250, 204, 21, 0.22) 0%, rgba(16, 185, 129, 0.12) 42%, rgba(225, 29, 72, 0.10) 70%, transparent 90%),
+    radial-gradient(ellipse 95% 50% at 50% 100%, rgba(250, 204, 21, 0.14) 0%, transparent 75%),
+    #fbf9f5 !important;
+}
+
+/* Ensure proper z-index layering so Portrait sits cleanly in front of the waving flags */
+html.cartagena-mode .hero-title-wrap {
+  z-index: 10 !important;
+}
+
+html.cartagena-mode #hero-portrait-stage {
+  filter: drop-shadow(0 -10px 44px rgba(250, 204, 21, 0.28));
+}
+
+html.cartagena-mode:not(.dark) #hero-portrait-stage {
+  filter: drop-shadow(0 -10px 38px rgba(245, 158, 11, 0.22));
+}
+
+/* KEVIN outline in vibrant golden-amber (Dark) / crimson (Light) carnival glow */
+html.cartagena-mode .hero-word-outline {
+  -webkit-text-stroke: 2.6px #facc15 !important;
+  filter: drop-shadow(0 0 24px rgba(225, 29, 72, 0.45));
+}
+
+html.cartagena-mode:not(.dark) .hero-word-outline {
+  -webkit-text-stroke: 2.8px #e11d48 !important;
+  filter: drop-shadow(0 4px 14px rgba(245, 158, 11, 0.28));
+}
+
+html.cartagena-mode .hero-word-solid {
+  color: #ffffff !important;
+  text-shadow: 0 10px 34px rgba(0, 0, 0, 0.7);
+}
+
+html.cartagena-mode:not(.dark) .hero-word-solid {
+  color: #18181b !important;
+  text-shadow: none;
+}
+
+/* Primary Collaborate CTA Button in Cartagena Tricolor Festivity */
+html.cartagena-mode .hero-left-block a.group {
+  background: linear-gradient(135deg, #e11d48 0%, #f59e0b 52%, #10b981 100%) !important;
+  color: #ffffff !important;
+  border: 1px solid rgba(250, 204, 21, 0.6) !important;
+  box-shadow: 0 10px 30px rgba(225, 29, 72, 0.35) !important;
+}
+
+/* Interactive Spotlight Ring */
+.ctg-spot-ring {
+  position: absolute;
+  width: 285px;
+  height: 285px;
+  border-radius: 9999px;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  z-index: 28;
+  background: radial-gradient(circle, rgba(250, 204, 21, 0.18) 0%, rgba(225, 29, 72, 0.06) 55%, transparent 74%);
+  border: 2px dashed rgba(250, 204, 21, 0.55);
+  box-shadow: 0 0 45px rgba(250, 204, 21, 0.22);
+  transition: left 0.12s ease-out, top 0.12s ease-out;
+}
+
+/* Smooth Carnival Animations */
+@keyframes ctgFlagSwayLeft {
+  0% { transform: translate(470px, 445px) scale(-0.95, 0.95) rotate(14deg); }
+  100% { transform: translate(470px, 445px) scale(-0.95, 0.95) rotate(19deg); }
+}
+
+@keyframes ctgFlagSwayRight {
+  0% { transform: translate(970px, 445px) scale(0.95, 0.95) rotate(14deg); }
+  100% { transform: translate(970px, 445px) scale(0.95, 0.95) rotate(19deg); }
+}
+
+.ctg-flag-left {
+  animation: ctgFlagSwayLeft 3.2s ease-in-out infinite alternate;
+}
+
+.ctg-flag-right {
+  animation: ctgFlagSwayRight 3.2s ease-in-out infinite alternate;
+}
+
+@keyframes ctgFloatIcon {
+  0% { transform: translateY(0px) rotate(0deg); }
+  100% { transform: translateY(-10px) rotate(4deg); }
+}
+
+.ctg-float-slow {
+  animation: ctgFloatIcon 2.8s ease-in-out infinite alternate;
+}
+
+.ctg-float-delayed {
+  animation: ctgFloatIcon 3.4s ease-in-out -1.4s infinite alternate;
+}
+
+@keyframes ctgConfettiFall {
+  0% { transform: translateY(-12px) rotate(0deg); opacity: 0.85; }
+  50% { transform: translateY(10px) rotate(25deg); opacity: 1; }
+  100% { transform: translateY(-12px) rotate(-15deg); opacity: 0.85; }
+}
+
+.ctg-confetti-piece {
+  position: absolute;
+  border-radius: 2px;
+  pointer-events: none;
+  animation: ctgConfettiFall 3.6s ease-in-out infinite;
+}
