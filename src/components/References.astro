@@ -21,7 +21,10 @@ import { references, personalInfo } from "../data/portfolio";
       >
         I'm Kevin Julio, a Senior Frontend & Full Stack Engineer with 10+ years helping product companies and engineering teams turn complex architectures into simple, fast, and scalable digital platforms.
       </p>
-      <p class="mt-4 text-[14.5px] text-[#71717a] dark:text-[#a1a1aa] leading-[1.65] max-w-[620px]">
+      <p
+        class="mt-4 text-[14.5px] text-[#71717a] dark:text-[#a1a1aa] leading-[1.65] max-w-[620px]"
+        data-i18n="about.location"
+      >
         {personalInfo.location} · {personalInfo.education.degree} ({personalInfo.education.university})
       </p>
     </div>
@@ -46,12 +49,14 @@ import { references, personalInfo } from "../data/portfolio";
             <a
               href={`mailto:${ref.email}`}
               class="px-3.5 py-1.5 rounded-full border border-[#e5e7eb] dark:border-white/[0.1] bg-white dark:bg-[#1c1c1f] text-[12px] font-medium text-[#18181b] dark:text-[#e4e4e7] hover:bg-[#18181b] hover:text-white dark:hover:bg-white dark:hover:text-[#18181b] transition-colors"
+              data-i18n="references.email"
             >
               Email
             </a>
             <a
               href={`tel:${ref.phone}`}
               class="px-3.5 py-1.5 rounded-full border border-[#e5e7eb] dark:border-white/[0.1] bg-white dark:bg-[#1c1c1f] text-[12px] font-medium text-[#18181b] dark:text-[#e4e4e7] hover:bg-[#18181b] hover:text-white dark:hover:bg-white dark:hover:text-[#18181b] transition-colors"
+              data-i18n="references.call"
             >
               Call
             </a>

@@ -100,7 +100,9 @@ import { projects } from "../data/portfolio";
 
           <!-- Top-Left Pill Badge (REAL PROJECT / EXPLORATION) -->
           <span class="absolute top-3.5 left-3.5 px-3 py-1 rounded-full bg-white/95 text-[#18181b] text-[10px] font-semibold tracking-[0.04em] uppercase shadow-sm">
-            {project.categoryLabel}
+            <span data-i18n={project.category === "real" ? "projects.filter.real" : "projects.filter.exploration"}>
+              {project.categoryLabel}
+            </span>
           </span>
 
           <!-- Center Floating Circular Arrow Button on Hover (Exact Match to Shot 1 Image 2) -->
@@ -134,8 +136,11 @@ import { projects } from "../data/portfolio";
           </h3>
 
           <div class="flex flex-wrap items-center gap-2 mt-4">
-            {project.pills.map((pill) => (
-              <span class="px-4 py-1.5 rounded-full border border-[#e5e7eb] dark:border-white/[0.1] bg-white dark:bg-[#1c1c1f] text-[12.5px] font-normal tracking-[-0.01em] text-[#18181b] dark:text-[#e4e4e7]">
+            {project.pills.map((pill, pillIdx) => (
+              <span
+                class="px-4 py-1.5 rounded-full border border-[#e5e7eb] dark:border-white/[0.1] bg-white dark:bg-[#1c1c1f] text-[12.5px] font-normal tracking-[-0.01em] text-[#18181b] dark:text-[#e4e4e7]"
+                data-i18n={pillIdx === 0 ? `proj.${pIdx}.pill.0` : undefined}
+              >
                 {pill}
               </span>
             ))}
@@ -249,7 +254,7 @@ import { projects } from "../data/portfolio";
 <script>
   import { projects } from "../data/portfolio";
   import { getLang } from "../scripts/i18n";
-  import { t, type TranslationKey } from "../i18n/translations";
+  import { t, translations, type TranslationKey } from "../i18n/translations";
 
   // 1. Category Filter Tabs
   const filterBtns = document.querySelectorAll<HTMLButtonElement>(".work-filter-btn");
@@ -295,19 +300,32 @@ import { projects } from "../data/portfolio";
   const imgEl = document.getElementById("drawer-project-image") as HTMLImageElement | null;
   const liveLink = document.getElementById("drawer-live-link") as HTMLAnchorElement | null;
 
-  function openProjectDrawer(index: number) {
+  let activeProjectIndex: number | null = null;
+
+  function renderProjectDrawer(index: number) {
     const proj = projects[index];
-    if (!proj || !drawer || !sheet) return;
+    if (!proj) return;
     const lang = getLang();
 
     if (titleEl) titleEl.textContent = proj.subtitle;
-    if (catEl) catEl.textContent = proj.category === "real" ? "/Real Project" : "/Exploration";
+    if (catEl) {
+      const catKey = (proj.category === "real"
+        ? "projects.category.real"
+        : "projects.category.exploration") as TranslationKey;
+      catEl.textContent = t(catKey, lang);
+    }
     if (descEl) {
       const longKey = `proj.${index}.long` as TranslationKey;
-      descEl.textContent = t(longKey, lang) || proj.longDescription;
+      descEl.textContent = translations[longKey]?.[lang] ?? proj.longDescription;
     }
-    if (roleEl) roleEl.textContent = proj.role;
-    if (periodEl) periodEl.textContent = proj.period;
+    if (roleEl) {
+      const roleKey = `proj.${index}.role` as TranslationKey;
+      roleEl.textContent = translations[roleKey]?.[lang] ?? proj.role;
+    }
+    if (periodEl) {
+      const periodKey = `proj.${index}.period` as TranslationKey;
+      periodEl.textContent = translations[periodKey]?.[lang] ?? proj.period;
+    }
     if (imgEl) {
       imgEl.src = proj.image;
       imgEl.alt = proj.title;
@@ -317,10 +335,11 @@ import { projects } from "../data/portfolio";
     }
     if (pillsEl) {
       pillsEl.innerHTML = proj.pills
-        .map(
-          (p) =>
-            `<span class="px-3.5 py-1 rounded-full border border-[#e5e7eb] dark:border-white/[0.12] bg-white dark:bg-[#18181b] text-[12px] font-medium text-[#18181b] dark:text-[#e4e4e7]">${p}</span>`
-        )
+        .map((p, pillIdx) => {
+          const pillKey = `proj.${index}.pill.0` as TranslationKey;
+          const label = pillIdx === 0 ? translations[pillKey]?.[lang] ?? p : p;
+          return `<span class="px-3.5 py-1 rounded-full border border-[#e5e7eb] dark:border-white/[0.12] bg-white dark:bg-[#18181b] text-[12px] font-medium text-[#18181b] dark:text-[#e4e4e7]">${label}</span>`;
+        })
         .join("");
     }
     if (tagsEl) {
@@ -331,6 +350,13 @@ import { projects } from "../data/portfolio";
         )
         .join("");
     }
+  }
+
+  function openProjectDrawer(index: number) {
+    const proj = projects[index];
+    if (!proj || !drawer || !sheet) return;
+    activeProjectIndex = index;
+    renderProjectDrawer(index);
 
     drawer.classList.remove("hidden");
     drawer.classList.add("flex");
@@ -357,6 +383,13 @@ import { projects } from "../data/portfolio";
       const idx = Number(card.dataset.projectIndex || 0);
       openProjectDrawer(idx);
     });
+  });
+
+  // Keep the open case study in sync when the language changes
+  window.addEventListener("lang-changed", () => {
+    if (activeProjectIndex !== null && drawer && !drawer.classList.contains("hidden")) {
+      renderProjectDrawer(activeProjectIndex);
+    }
   });
 
   closeBtn?.addEventListener("click", closeProjectDrawer);

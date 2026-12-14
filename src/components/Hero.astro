@@ -66,13 +66,13 @@ import { personalInfo } from "../data/portfolio";
               class="text-[18px] sm:text-[23px] lg:text-[27px] 2xl:text-[32px] font-semibold tracking-[-0.03em] text-[#18181b] dark:text-white leading-[1.15]"
               data-i18n="hero.role"
             >
-              Senior Frontend & Full Stack
+              Senior AI Engineer
             </h2>
             <p
               class="mt-1 sm:mt-2.5 text-[12.5px] sm:text-[14px] 2xl:text-[16px] text-[#6b7280] dark:text-[#a1a1aa] leading-[1.45] sm:leading-[1.55] font-normal tracking-[-0.01em] max-w-[330px] 2xl:max-w-[400px] line-clamp-2 md:line-clamp-none"
               data-i18n="hero.bio"
             >
-              Designing and engineering digital products, analytics platforms, and multi-agent systems that are clear, usable, and conversion focused.
+              10+ years shipping software. Now: RAG, agents, Python APIs.
             </p>
           </div>
 
@@ -136,10 +136,11 @@ import { personalInfo } from "../data/portfolio";
         <a
           href={personalInfo.resumeUrl}
           target="_blank"
+          data-i18n-attr="href:resume.href"
           class="w-full md:w-[148px] 2xl:w-[168px] py-2 md:py-2.5 2xl:py-3 px-2 md:px-4 rounded-full border border-[#e5e7eb] dark:border-white/[0.12] bg-white/95 dark:bg-[#141416] text-[#18181b] dark:text-[#f4f4f5] text-[11.5px] md:text-[13px] 2xl:text-[14px] font-medium tracking-[-0.01em] inline-flex items-center justify-center gap-1.5 md:gap-2.5 hover:bg-[#18181b] hover:text-white hover:border-[#18181b] dark:hover:bg-white dark:hover:text-[#18181b] transition-all shadow-[0_2px_8px_rgba(0,0,0,0.02)]"
         >
           <svg class="shrink-0" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" x2="8" y1="13" y2="13"/><line x1="16" x2="8" y1="17" y2="17"/></svg>
-          <span class="truncate">Resume</span>
+          <span class="truncate" data-i18n="hero.resume">Resume</span>
         </a>
 
         <a

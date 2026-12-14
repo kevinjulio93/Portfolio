@@ -70,14 +70,14 @@ export const personalInfo = {
   firstName: "KEVIN",
   lastName: "JULIO",
   name: "Kevin Andres Julio Marquez",
-  role: "Senior Frontend & Full Stack Engineer",
-  shortRole: "Senior Frontend & Full Stack",
-  tagline: "AI-First SDLC • Agentic Workflows",
+  role: "Senior AI Engineer",
+  shortRole: "Senior AI Engineer",
+  tagline: "Applied AI • RAG & Agents • 10+ Years Shipping Software",
   email: "kevinjulio93@gmail.com",
   phone: "(+57) 318 531 2757",
   location: "Cartagena, Colombia",
-  bio: "Senior Frontend & Full Stack Engineer con más de 10 años de experiencia construyendo aplicaciones web de alto rendimiento, plataformas de analítica de datos y sistemas de UI escalables. Durante más de 8 años en Qrvey, evolucioné desde Junior Frontend Developer hasta Senior Frontend Engineer, liderando la arquitectura frontend y el desarrollo de módulos clave del producto. Especializado en React, Angular, TypeScript, Redux, Zustand y Blazor, junto al diseño e integración de APIs y microservicios con C#/.NET, Node.js y Ruby on Rails. Especializado en ingeniería de agentes (AI-First SDLC & Loop Engineering), orquestando flujos de trabajo multi-agente con especificaciones estructuradas, code review automatizado y testing continuo con Playwright, Cypress y Jest.",
-  shortBio: "Diseñando y construyendo productos digitales, plataformas de analítica y flujos multi-agente claros, escalables y orientados a resultados.",
+  bio: "Senior AI Engineer con más de 10 años como desarrollador de software. Empecé construyendo interfaces y APIs en producción —ocho años en Qrvey, pasando de Junior a Senior Frontend Engineer— y hoy aplico esa misma disciplina de ingeniería a la IA aplicada: sistemas RAG sobre PostgreSQL y pgvector, agentes orquestados con LangGraph, servicios en Python con FastAPI y automatizaciones con n8n y MCP. Mi diferencial como ingeniero de IA es haber construido producto real durante una década: arquitectura, rendimiento, pruebas y mantenimiento en producción.",
+  shortBio: "Diseñando sistemas de IA medibles —RAG, agentes y APIs en producción— sobre una década de ingeniería de software.",
   education: {
     degree: "Bachelor's Degree in Systems Engineering",
     university: "Universidad Tecnológica de Bolívar",
@@ -92,6 +92,20 @@ export const personalInfo = {
 };
 
 export const skills: Skill[] = [
+  // Applied AI Engineering (RAG, agents, Python services)
+  { name: "Python", category: "AI Engineering" },
+  { name: "FastAPI", category: "AI Engineering" },
+  { name: "Pydantic", category: "AI Engineering" },
+  { name: "LangGraph", category: "AI Engineering" },
+  { name: "LangChain", category: "AI Engineering" },
+  { name: "RAG & Vector Search", category: "AI Engineering" },
+  { name: "pgvector", category: "AI Engineering" },
+  { name: "Embeddings & Chunking", category: "AI Engineering" },
+  { name: "Vertex AI Agents", category: "AI Engineering" },
+  { name: "n8n Automation", category: "AI Engineering" },
+  { name: "OpenAI / Gemini APIs", category: "AI Engineering" },
+  { name: "Prompt & Context Engineering", category: "AI Engineering" },
+
   // Frontend Engineering & Core
   { name: "React", category: "Frontend" },
   { name: "TypeScript", category: "Frontend" },
@@ -144,17 +158,17 @@ export const skills: Skill[] = [
 
 export const services: ServiceItem[] = [
   {
-    id: "frontend-arch",
-    titleKey: "service.0.title",
-    title: "FRONTEND ARCHITECTURE & UI",
-    descKey: "service.0.desc",
+    id: "ai-engineering",
+    titleKey: "service.4.title",
+    title: "AI ENGINEERING: RAG & AGENT SYSTEMS",
+    descKey: "service.4.desc",
     description:
-      "Designing clear, high-performance, and scalable interfaces for enterprise dashboards, multi-tenant SaaS platforms, and reusable component libraries.",
-    skillCategory: "Frontend",
+      "Designing and shipping RAG systems on PostgreSQL and pgvector, LangGraph-orchestrated agents, Python/FastAPI services, and MCP tools that connect models to real data and actions.",
+    skillCategory: "AI Engineering",
     previewScreens: [
-      { label: "Dashboard Canvas", metric: "60 FPS", sub: "Drag & Drop Widgets", accent: "#18181b" },
-      { label: "Design System", metric: "45+ UI", sub: "StencilJS & React", accent: "#27272a" },
-      { label: "Live Telemetry", metric: "< 12ms", sub: "Zustand + WebSockets", accent: "#3f3f46" },
+      { label: "RAG Pipeline", metric: "pgvector", sub: "Hybrid Retrieval", accent: "#18181b" },
+      { label: "Agent Graph", metric: "LangGraph", sub: "Tools & Memory", accent: "#27272a" },
+      { label: "API Surface", metric: "FastAPI", sub: "Pydantic + OpenAPI", accent: "#3f3f46" },
     ],
   },
   {
@@ -174,15 +188,29 @@ export const services: ServiceItem[] = [
   {
     id: "fullstack-apis",
     titleKey: "service.2.title",
-    title: "FULL STACK & MICROSERVICES",
+    title: "FULL STACK, PYTHON & MICROSERVICES",
     descKey: "service.2.desc",
     description:
-      "Engineering resilient backend APIs, relational data models, and distributed microservices with C#/.NET, Node.js, Entity Framework Core, and PostgreSQL.",
+      "Engineering the services and data models an AI feature needs to ship: Python/FastAPI and C#/.NET APIs, Node.js services, Entity Framework Core, and PostgreSQL.",
     skillCategory: "Backend",
     previewScreens: [
-      { label: "Route Engine", metric: "Multi-Stop", sub: "ASP.NET Core + GraphHopper", accent: "#18181b" },
+      { label: "API Surface", metric: "FastAPI", sub: "Python + Pydantic", accent: "#18181b" },
       { label: "Data Layer", metric: "ACID", sub: "PostgreSQL & EF Core", accent: "#27272a" },
       { label: "API Gateway", metric: "99.9%", sub: "REST & Real-Time Streams", accent: "#3f3f46" },
+    ],
+  },
+  {
+    id: "frontend-arch",
+    titleKey: "service.0.title",
+    title: "FRONTEND ENGINEERING & DESIGN SYSTEMS",
+    descKey: "service.0.desc",
+    description:
+      "A decade of production UI engineering: enterprise dashboards, multi-tenant SaaS platforms, and reusable component systems built with React, Angular, TypeScript, and StencilJS.",
+    skillCategory: "Frontend",
+    previewScreens: [
+      { label: "Dashboard Canvas", metric: "60 FPS", sub: "Drag & Drop Widgets", accent: "#18181b" },
+      { label: "Design System", metric: "45+ UI", sub: "StencilJS & React", accent: "#27272a" },
+      { label: "Live Telemetry", metric: "< 12ms", sub: "Zustand + WebSockets", accent: "#3f3f46" },
     ],
   },
   {
@@ -350,10 +378,10 @@ export const projects: Project[] = [
     description:
       "Firma de arquitectura de soluciones de IA, software a medida e infraestructura cloud enfocada en resultados medibles en seis ejes.",
     longDescription:
-      "Co-creador y Arquitecto de Soluciones de IA en 401 LAB (401lab.co). Diseñamos e implementamos sistemas de inteligencia artificial, automatización de procesos, software a la medida, infraestructura cloud y ciberseguridad bajo una premisa de ingeniería rigurosa: medir cada proyecto en seis ejes (Tiempo, Dinero, Facilidad, Confiabilidad, Mantenimiento y Soporte). La plataforma web integra visualizaciones isométricas interactivas por capas (Interfaz, Lógica, Modelos, Datos), lupa dinámica e indicadores de impacto en tiempo real.",
+      "Co-creador y Arquitecto de Soluciones de IA en 401 LAB (401lab.co). Diseñamos e implementamos IA aplicada de punta a punta: pipelines RAG sobre PostgreSQL y pgvector, agentes orquestados con LangGraph, servicios en Python/FastAPI con esquemas Pydantic y herramientas MCP que conectan modelos con datos y acciones reales. La plataforma web integra visualizaciones isométricas interactivas por capas (Interfaz, Lógica, Modelos, Datos), lupa dinámica e indicadores de impacto en tiempo real, bajo una premisa de ingeniería rigurosa: medir cada proyecto en seis ejes (Tiempo, Dinero, Facilidad, Confiabilidad, Mantenimiento y Soporte).",
     image: "/projects/401lab.gif",
-    pills: ["AI Architecture", "401lab.co"],
-    tags: ["AI Solutions Architecture", "Interactive Web", "Custom Software", "Cloud Infrastructure", "ML & Automation"],
+    pills: ["AI Engineering", "401lab.co"],
+    tags: ["RAG", "LangGraph", "pgvector", "FastAPI", "MCP", "Vertex AI", "AI Solutions Architecture"],
     demoUrl: "https://401lab.co/",
     featured: true,
   },

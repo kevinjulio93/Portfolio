@@ -32,6 +32,13 @@ import { workExperience, awards, certifications, personalInfo } from "../data/po
     </div>
   </div>
 
+  <p
+    class="text-[14px] sm:text-[15.5px] text-[#a1a1aa] leading-[1.7] max-w-[780px] -mt-2 sm:-mt-6 mb-9 sm:mb-11"
+    data-i18n="experience.intro"
+  >
+    A decade shipping production software: frontend, full stack, and more recently applied AI. That engineering foundation —architecture, testing, performance, and maintainability— is what gets AI systems into production and keeps them there.
+  </p>
+
   <!-- Experience Rows with Hover Tilted Showcase Card (Video 00:12-00:14) -->
   <div class="divide-y divide-white/[0.08] border-t border-b border-white/[0.08]">
     {workExperience.map((job, idx) => (
@@ -99,7 +106,7 @@ import { workExperience, awards, certifications, personalInfo } from "../data/po
                 <span class="w-1.5 h-1.5 rounded-full bg-[#22c55e]" />
               </div>
               <div class="my-auto">
-                <span class="block text-[8px] uppercase tracking-[0.04em] text-[#71717a]">Core Stack</span>
+                <span class="block text-[8px] uppercase tracking-[0.04em] text-[#71717a]" data-i18n="experience.coreStack">Core Stack</span>
                 <span class="block text-[11.5px] font-bold tracking-[-0.02em] text-[#18181b] mt-0.5 leading-tight">
                   {tName}
                 </span>
@@ -157,7 +164,7 @@ import { workExperience, awards, certifications, personalInfo } from "../data/po
       {awards.map((award, aIdx) => (
         <div class="rounded-[14px] bg-white/[0.03] border border-white/[0.08] p-5 flex flex-col justify-between">
           <div>
-            <span class="text-[11px] uppercase tracking-[0.05em] text-[#a1a1aa]">{award.year} · Honor</span>
+            <span class="text-[11px] uppercase tracking-[0.05em] text-[#a1a1aa]">{award.year} · <span data-i18n="experience.honor">Honor</span></span>
             <p class="text-[16px] font-medium text-white mt-1.5" data-i18n={`award.${aIdx}.title`}>
               {award.title}
             </p>
@@ -171,7 +178,7 @@ import { workExperience, awards, certifications, personalInfo } from "../data/po
       {certifications.map((cert, cIdx) => (
         <div class="rounded-[14px] bg-white/[0.03] border border-white/[0.08] p-5 flex flex-col justify-between">
           <div>
-            <span class="text-[11px] uppercase tracking-[0.05em] text-[#a1a1aa]">{cert.year} · Certification</span>
+            <span class="text-[11px] uppercase tracking-[0.05em] text-[#a1a1aa]">{cert.year} · <span data-i18n="experience.certification">Certification</span></span>
             <p class="text-[16px] font-medium text-white mt-1.5" data-i18n={`cert.${cIdx}.title`}>
               {cert.title}
             </p>
@@ -184,7 +191,7 @@ import { workExperience, awards, certifications, personalInfo } from "../data/po
 
       <div class="rounded-[14px] bg-white/[0.03] border border-white/[0.08] p-5 flex flex-col justify-between">
         <div>
-          <span class="text-[11px] uppercase tracking-[0.05em] text-[#a1a1aa]">{personalInfo.education.year} · Degree</span>
+          <span class="text-[11px] uppercase tracking-[0.05em] text-[#a1a1aa]">{personalInfo.education.year} · <span data-i18n="experience.degree">Degree</span></span>
           <p class="text-[16px] font-medium text-white mt-1.5" data-i18n="edu.degree">
             {personalInfo.education.degree}
           </p>

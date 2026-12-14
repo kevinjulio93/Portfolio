@@ -1,4 +1,13 @@
 export const translations = {
+  "meta.title": {
+    es: "Kevin Julio — Senior AI Engineer | RAG, Agentes & Python",
+    en: "Kevin Julio — Senior AI Engineer | RAG, Agents & Python",
+  },
+  "meta.description": {
+    es: "Kevin Julio — Senior AI Engineer con más de 10 años como desarrollador de software. Sistemas RAG con pgvector, agentes en LangGraph, APIs en Python/FastAPI, MCP y Vertex AI.",
+    en: "Kevin Julio — Senior AI Engineer with 10+ years as a software developer. RAG systems on pgvector, LangGraph agents, Python/FastAPI APIs, MCP, and Vertex AI.",
+  },
+
   "nav.available": { es: "Disponible para nuevo proyecto", en: "Available for New Project" },
   "nav.work": { es: "Work", en: "Work" },
   "nav.service": { es: "Service", en: "Service" },
@@ -9,13 +18,15 @@ export const translations = {
 
   "hero.available": { es: "Disponible para nuevo proyecto", en: "Available for New Project" },
   "hero.role": {
-    es: "Senior Frontend & Full Stack",
-    en: "Senior Frontend & Full Stack",
+    es: "Senior AI Engineer",
+    en: "Senior AI Engineer",
   },
   "hero.bio": {
-    es: "Diseñando y construyendo productos digitales, plataformas de analítica y flujos multi-agente claros, usables y orientados a resultados.",
-    en: "Designing and engineering digital products, analytics platforms, and multi-agent systems that are clear, usable, and conversion focused.",
+    es: "10+ años de software en producción. Hoy: RAG, agentes y APIs en Python.",
+    en: "10+ years shipping software. Now: RAG, agents, Python APIs.",
   },
+  "hero.resume": { es: "CV", en: "Resume" },
+  "resume.href": { es: "/resume.pdf", en: "/resume-en.pdf" },
   "hero.cta.collaborate": { es: "Colaboremos", en: "Let's collaborate" },
   "hero.marquee.1": { es: "Orientado a Conversión y Rendimiento", en: "Conversion-Focused Engineering" },
   "hero.marquee.2": { es: "Calidad sobre Cantidad", en: "Quality Over Quantity" },
@@ -34,6 +45,8 @@ export const translations = {
   "projects.meta.role": { es: "Rol & Servicio", en: "Service / Role" },
   "projects.meta.timeline": { es: "Periodo", en: "Timeline" },
   "projects.meta.stack": { es: "Tecnologías", en: "Tech Stack" },
+  "projects.category.real": { es: "/Proyecto Real", en: "/Real Project" },
+  "projects.category.exploration": { es: "/Exploración", en: "/Exploration" },
 
   "proj.0.title": {
     es: "Qrvey - Plataforma SaaS de Analítica Embebida y Tiempo Real",
@@ -47,6 +60,22 @@ export const translations = {
     es: "Lideré la arquitectura frontend de módulos críticos en Qrvey durante 8 años: construcción de un Page Builder drag-and-drop en React y Angular para componer dashboards analíticos interactivos, monitoreo de entidades en tiempo real con Zustand y WebSockets, diseñador visual de flujos automatizados (Workflow Automation) y librerías de Web Components con StencilJS y TypeScript.",
     en: "Led frontend architecture across critical Qrvey platform modules over 8 years: built a drag-and-drop Page Builder canvas in React and Angular for interactive analytical dashboards, a real-time entity telemetry platform with Zustand and WebSockets, a visual Workflow Automation designer, and company-wide StencilJS/TypeScript Web Component libraries.",
   },
+
+  "proj.0.role": { es: "Senior Frontend Engineer", en: "Senior Frontend Engineer" },
+  "proj.0.period": { es: "8 años (2018 – 2026)", en: "8 Years (2018 – 2026)" },
+  "proj.0.pill.0": { es: "Plataforma SaaS", en: "SaaS Platform" },
+
+  "proj.1.role": { es: "Senior Full Stack Developer", en: "Senior Full Stack Developer" },
+  "proj.1.period": { es: "2026", en: "2026" },
+  "proj.1.pill.0": { es: "Logística SaaS", en: "Logistics SaaS" },
+
+  "proj.2.role": { es: "Arquitecto de Soluciones de IA & Co-creador", en: "AI Solutions Architect & Co-Creator" },
+  "proj.2.period": { es: "2026 – Actualidad", en: "2026 – Present" },
+  "proj.2.pill.0": { es: "Ingeniería de IA", en: "AI Engineering" },
+
+  "proj.3.role": { es: "Ingeniero Full Stack & IA", en: "Full Stack & AI Engineer" },
+  "proj.3.period": { es: "2025 – 2026", en: "2025 – 2026" },
+  "proj.3.pill.0": { es: "Aplicación Web", en: "Web Application" },
 
   "proj.1.title": {
     es: "Cigo Tracker - Optimización de Rutas Multi-Parada y Logística",
@@ -70,8 +99,8 @@ export const translations = {
     en: "AI solutions architecture, custom software, and cloud engineering firm focused on measurable business outcomes across six axes.",
   },
   "proj.2.long": {
-    es: "Co-creador y Arquitecto de Soluciones de IA en 401 LAB (401lab.co). Diseñamos e implementamos sistemas de inteligencia artificial, automatización de procesos, software a la medida e infraestructura cloud bajo una premisa de ingeniería rigurosa: medir cada proyecto en seis ejes (Tiempo, Dinero, Facilidad, Confiabilidad, Mantenimiento y Soporte). La experiencia web incorpora arquitectura isométrica interactiva por capas, lupa dinámica y comparador interactivo entre plano e ingeniería real.",
-    en: "Co-creator and AI Solutions Architect at 401 LAB (401lab.co). We architect and deliver custom AI systems, workflow automation, bespoke software, and cloud infrastructure governed by six measurable axes (Time, Cost, Usability, Reliability, Maintainability, and Support). The interactive web platform features layered isometric software visualizations, a live loupe spotlight, and an interactive blueprint-to-reality engineering comparator.",
+    es: "Co-creador y Arquitecto de Soluciones de IA en 401 LAB (401lab.co). Diseñamos e implementamos IA aplicada de punta a punta: pipelines RAG sobre PostgreSQL y pgvector, agentes orquestados con LangGraph, servicios en Python/FastAPI con esquemas Pydantic y herramientas MCP que conectan modelos con datos y acciones reales. La plataforma web incorpora arquitectura isométrica interactiva por capas, lupa dinámica y comparador interactivo entre plano e ingeniería real.",
+    en: "Co-creator and AI Solutions Architect at 401 LAB (401lab.co). We design and ship applied AI end to end: RAG pipelines on PostgreSQL and pgvector, LangGraph-orchestrated agents, Python/FastAPI services with Pydantic schemas, and MCP tools that connect models to real data and actions. The interactive web platform features layered isometric software visualizations, a live loupe spotlight, and an interactive blueprint-to-reality engineering comparator.",
   },
 
   "proj.3.title": {
@@ -89,31 +118,80 @@ export const translations = {
 
   "service.watermark": { es: "SERVICE", en: "SERVICE" },
   "service.slashTitle": { es: "/SERVICE", en: "/SERVICE" },
-  "service.0.title": { es: "ARQUITECTURA FRONTEND & SISTEMAS UI", en: "FRONTEND ARCHITECTURE & UI" },
+  "service.0.title": { es: "INGENIERÍA FRONTEND & SISTEMAS DE DISEÑO", en: "FRONTEND ENGINEERING & DESIGN SYSTEMS" },
   "service.0.desc": {
-    es: "Diseño y desarrollo de interfaces claras, escalables y de alto rendimiento para dashboards analíticos, plataformas SaaS multi-tenant y librerías de componentes.",
-    en: "Designing clear, high-performance, and scalable interfaces for enterprise dashboards, multi-tenant SaaS platforms, and reusable component libraries.",
+    es: "Una década construyendo interfaces de producción: dashboards empresariales, plataformas SaaS multi-tenant y librerías de componentes reutilizables con React, Angular, TypeScript y StencilJS.",
+    en: "A decade of production UI engineering: enterprise dashboards, multi-tenant SaaS platforms, and reusable component systems built with React, Angular, TypeScript, and StencilJS.",
   },
   "service.1.title": { es: "AI-FIRST SDLC & FLUJOS DE AGENTES", en: "AI-FIRST SDLC & AGENTIC WORKFLOWS" },
   "service.1.desc": {
     es: "Orquestación de loops de desarrollo multi-agente, Spec-Driven Development (SDD) y validación automatizada en ciclo cerrado que acelera la entrega un 50%.",
     en: "Orchestrating autonomous multi-agent coding loops, Spec-Driven Development (SDD), and closed-loop automated validation that accelerate delivery by 50%.",
   },
-  "service.2.title": { es: "FULL STACK & MICROSERVICIOS", en: "FULL STACK & MICROSERVICES" },
+  "service.2.title": { es: "FULL STACK, PYTHON & MICROSERVICIOS", en: "FULL STACK, PYTHON & MICROSERVICES" },
   "service.2.desc": {
-    es: "Construcción de APIs resilientes, modelos relacionales y microservicios distribuidos con C#/.NET, Node.js, Entity Framework Core y PostgreSQL.",
-    en: "Engineering resilient backend APIs, relational data models, and distributed microservices with C#/.NET, Node.js, Entity Framework Core, and PostgreSQL.",
+    es: "Construcción de los servicios y modelos de datos que una función de IA necesita para llegar a producción: APIs en Python/FastAPI y C#/.NET, servicios Node.js, Entity Framework Core y PostgreSQL.",
+    en: "Engineering the services and data models an AI feature needs to ship: Python/FastAPI and C#/.NET APIs, Node.js services, Entity Framework Core, and PostgreSQL.",
   },
   "service.3.title": { es: "QUALITY GATES & CLOUD DEVOPS", en: "QUALITY GATES & CLOUD DEVOPS" },
   "service.3.desc": {
     es: "Despliegues sin regresiones mediante suites E2E en Playwright/Cypress, contenedores Docker/Kubernetes y pipelines de integración continua.",
     en: "Guaranteeing zero-regression deployments with end-to-end Playwright/Cypress suites, containerized Docker/Kubernetes clusters, and automated CI/CD pipelines.",
   },
+  "service.4.title": { es: "INGENIERÍA DE IA: RAG & AGENTES", en: "AI ENGINEERING: RAG & AGENT SYSTEMS" },
+  "service.4.desc": {
+    es: "Diseño y despliegue de sistemas RAG con PostgreSQL y pgvector, agentes orquestados con LangGraph, servicios en Python/FastAPI y herramientas MCP que conectan modelos con datos y acciones reales.",
+    en: "Designing and shipping RAG systems on PostgreSQL and pgvector, LangGraph-orchestrated agents, Python/FastAPI services, and MCP tools that connect models to real data and actions.",
+  },
+
+  // Service preview mock labels
+  "service.4.screen.0.label": { es: "Pipeline RAG", en: "RAG Pipeline" },
+  "service.4.screen.0.sub": { es: "Recuperación híbrida", en: "Hybrid Retrieval" },
+  "service.4.screen.1.label": { es: "Grafo de agentes", en: "Agent Graph" },
+  "service.4.screen.1.sub": { es: "Herramientas y memoria", en: "Tools & Memory" },
+  "service.4.screen.2.label": { es: "Superficie API", en: "API Surface" },
+  "service.4.screen.2.sub": { es: "Pydantic + OpenAPI", en: "Pydantic + OpenAPI" },
+
+  "service.1.screen.0.label": { es: "Spec Gate G0", en: "Spec Gate G0" },
+  "service.1.screen.0.sub": { es: "SDD determinista", en: "Deterministic SDD" },
+  "service.1.screen.1.label": { es: "Loop de agentes", en: "Agent Loop" },
+  "service.1.screen.1.sub": { es: "Arch • Dev • QA • Sec", en: "Arch • Dev • QA • Sec" },
+  "service.1.screen.2.label": { es: "Rendimiento", en: "Throughput" },
+  "service.1.screen.2.sub": { es: "PRs en ciclo cerrado", en: "Closed-Loop PRs" },
+
+  "service.2.screen.0.label": { es: "Superficie API", en: "API Surface" },
+  "service.2.screen.0.sub": { es: "Python + Pydantic", en: "Python + Pydantic" },
+  "service.2.screen.1.label": { es: "Capa de datos", en: "Data Layer" },
+  "service.2.screen.1.sub": { es: "PostgreSQL y EF Core", en: "PostgreSQL & EF Core" },
+  "service.2.screen.2.label": { es: "API Gateway", en: "API Gateway" },
+  "service.2.screen.2.sub": { es: "REST y streams en tiempo real", en: "REST & Real-Time Streams" },
+
+  "service.0.screen.0.label": { es: "Lienzo de dashboards", en: "Dashboard Canvas" },
+  "service.0.screen.0.sub": { es: "Widgets drag & drop", en: "Drag & Drop Widgets" },
+  "service.0.screen.1.label": { es: "Sistema de diseño", en: "Design System" },
+  "service.0.screen.1.sub": { es: "StencilJS & React", en: "StencilJS & React" },
+  "service.0.screen.2.label": { es: "Telemetría en vivo", en: "Live Telemetry" },
+  "service.0.screen.2.sub": { es: "Zustand + WebSockets", en: "Zustand + WebSockets" },
+
+  "service.3.screen.0.label": { es: "Automatización E2E", en: "E2E Automation" },
+  "service.3.screen.0.sub": { es: "Playwright & Cypress", en: "Playwright & Cypress" },
+  "service.3.screen.1.label": { es: "Cloud nativo", en: "Cloud Native" },
+  "service.3.screen.1.sub": { es: "Docker & Kubernetes", en: "Docker & Kubernetes" },
+  "service.3.screen.2.label": { es: "Edge y caché", en: "Edge & Cache" },
+  "service.3.screen.2.sub": { es: "Cloudflare, Nginx & Redis", en: "Cloudflare, Nginx & Redis" },
 
   "experience.watermark": { es: "EXPERIENCE", en: "EXPERIENCE" },
   "experience.slashTitle": { es: "/EXPERIENCE", en: "/EXPERIENCE" },
   "experience.years": { es: "10+ años de experiencia", en: "10+ years of experience" },
+  "experience.intro": {
+    es: "Una década entregando software en producción: frontend, full stack y, en los últimos años, IA aplicada. Esa base de ingeniería —arquitectura, pruebas, rendimiento y mantenimiento— es lo que hace que los sistemas de IA lleguen a producción y se queden ahí.",
+    en: "A decade shipping production software: frontend, full stack, and more recently applied AI. That engineering foundation —architecture, testing, performance, and maintainability— is what gets AI systems into production and keeps them there.",
+  },
   "experience.awards": { es: "Reconocimientos & Educación", en: "Honors, Certifications & Education" },
+  "experience.honor": { es: "Reconocimiento", en: "Honor" },
+  "experience.certification": { es: "Certificación", en: "Certification" },
+  "experience.degree": { es: "Título", en: "Degree" },
+  "experience.coreStack": { es: "Stack Core", en: "Core Stack" },
 
   // Cigo Tracker
   "exp.cigo-tracker.role": {
@@ -217,16 +295,23 @@ export const translations = {
 
   "about.label": { es: "SOBRE MÍ", en: "ABOUT ME" },
   "about.bio": {
-    es: "Soy Kevin Julio, Senior Frontend & Full Stack Engineer con más de 10 años ayudando a empresas de producto y equipos de ingeniería a transformar arquitecturas complejas en plataformas digitales simples, rápidas y escalables.",
-    en: "I'm Kevin Julio, a Senior Frontend & Full Stack Engineer with 10+ years helping product companies and engineering teams turn complex architectures into simple, fast, and scalable digital platforms.",
+    es: "Soy Kevin Julio, Senior AI Engineer con más de 10 años como desarrollador de software. Pasé 8 años en Qrvey construyendo analítica, tiempo real y plataformas de componentes, y hoy aplico esa misma disciplina de ingeniería a la IA aplicada: RAG sobre PostgreSQL y pgvector, agentes orquestados con LangGraph, servicios en Python con FastAPI y automatizaciones con n8n y MCP.",
+    en: "I'm Kevin Julio, a Senior AI Engineer with 10+ years as a software developer. I spent 8 years at Qrvey building analytics, real-time systems, and component platforms — and today I apply that same engineering discipline to applied AI: RAG over PostgreSQL and pgvector, agents orchestrated with LangGraph, Python/FastAPI services, and n8n + MCP automations.",
+  },
+
+  "about.location": {
+    es: "Cartagena, Colombia · Ingeniería de Sistemas (Universidad Tecnológica de Bolívar)",
+    en: "Cartagena, Colombia · B.S. in Systems Engineering (Universidad Tecnológica de Bolívar)",
   },
 
   "references.slashTitle": { es: "/REFERENCES", en: "/REFERENCES" },
   "references.watermark": { es: "FEEDBACK", en: "FEEDBACK" },
   "references.subtitle": { es: "Referencias profesionales verificadas", en: "Verified professional references" },
+  "references.email": { es: "Correo", en: "Email" },
+  "references.call": { es: "Llamar", en: "Call" },
 
   "contact.available": { es: "Disponible para nuevo proyecto", en: "Available for New Project" },
-  "contact.headline": { es: "HAVE A PROJECT IN MIND?", en: "HAVE A PROJECT IN MIND?" },
+  "contact.headline": { es: "¿TIENES UN PROYECTO EN MENTE?", en: "HAVE A PROJECT IN MIND?" },
   "contact.description": {
     es: "Juntos podemos construir software claro, escalable y de alto impacto. Colaboremos para llevar tu plataforma o arquitectura al siguiente nivel.",
     en: "Together, we can create something clear and impactful. Let's collaborate to bring your ideas to life in a way that resonates with everyone.",
@@ -239,6 +324,11 @@ export const translations = {
   "theme:light": { es: "Claro", en: "Light" },
   "theme:dark": { es: "Oscuro", en: "Dark" },
   "theme:system": { es: "Sistema", en: "System" },
+
+  "a11y.toggleLang": { es: "Cambiar idioma", en: "Toggle language" },
+  "a11y.toggleTheme": { es: "Cambiar tema", en: "Toggle color theme" },
+  "a11y.openMenu": { es: "Abrir menú", en: "Open menu" },
+  "a11y.collapseService": { es: "Contraer servicio", en: "Collapse service" },
 };
 
 export type Lang = "es" | "en";
