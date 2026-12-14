@@ -1,0 +1,104 @@
+---
+// WinterFrostOverlay.astro — Winter Frost Minimal (Navidad 2026)
+---
+
+<div id="winter-frost-root" class="hidden" aria-hidden="true"></div>
+
+<script>
+  function setupWinterFrost() {
+    document.documentElement.classList.add('winter-frost-mode');
+
+    const hero = document.getElementById('hero');
+    const stage = document.getElementById('hero-portrait-stage');
+
+    if (!hero) return;
+
+    // 1. Navbar Seasonal Pill
+    const statusPill = document.querySelector('header a[href="#contact"]');
+    if (statusPill && !document.getElementById('wf-seasonal-pill')) {
+      const dot = statusPill.querySelector('span');
+      if (dot) {
+        dot.className = 'w-2.5 h-2.5 rounded-full bg-[#38bdf8] shadow-[0_0_10px_#38bdf8] shrink-0';
+      }
+      const badge = document.createElement('div');
+      badge.id = 'wf-seasonal-pill';
+      badge.className =
+        'inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#e0f2fe]/80 dark:bg-[#38bdf8]/12 border border-[#38bdf8]/35 text-[#0369a1] dark:text-[#bae6fd] text-[11px] font-semibold tracking-[-0.01em] shadow-sm dark:shadow-[0_0_18px_rgba(56,189,248,0.14)] shrink-0';
+      badge.innerHTML = `
+        <span aria-hidden="true">❄️</span>
+        <span class="hidden sm:inline">Navidad 2026</span>
+        <span class="sm:hidden">Navidad</span>
+      `;
+      statusPill.parentElement?.insertBefore(badge, statusPill.nextElementSibling);
+    }
+
+    // 2. Depth-of-Field Snowfall Layer inside #hero
+    if (!document.getElementById('wf-snow-layer')) {
+      const snowLayer = document.createElement('div');
+      snowLayer.id = 'wf-snow-layer';
+      snowLayer.className = 'wf-snow-layer';
+
+      // Deterministic, balanced distribution across far, mid, and near layers
+      const flakes = [
+        // Far layer (small, slow, subtle)
+        { x: 6, size: 2.5, dur: 15, delay: -2, drift: 14, op: 0.35, depth: 'far' },
+        { x: 14, size: 2, dur: 17, delay: -9, drift: -12, op: 0.3, depth: 'far' },
+        { x: 24, size: 2.5, dur: 14, delay: -5, drift: 18, op: 0.38, depth: 'far' },
+        { x: 37, size: 2, dur: 16, delay: -12, drift: -10, op: 0.28, depth: 'far' },
+        { x: 52, size: 2.5, dur: 18, delay: -4, drift: 12, op: 0.32, depth: 'far' },
+        { x: 66, size: 2, dur: 15, delay: -10, drift: -16, op: 0.34, depth: 'far' },
+        { x: 78, size: 2.5, dur: 16, delay: -7, drift: 15, op: 0.36, depth: 'far' },
+        { x: 91, size: 2, dur: 14, delay: -1, drift: -14, op: 0.3, depth: 'far' },
+
+        // Mid layer (crisp, moderate speed)
+        { x: 10, size: 4, dur: 11, delay: -3, drift: 26, op: 0.6, depth: 'mid' },
+        { x: 20, size: 3.5, dur: 12.5, delay: -8, drift: -22, op: 0.55, depth: 'mid' },
+        { x: 31, size: 4.5, dur: 10.5, delay: -1.5, drift: 20, op: 0.62, depth: 'mid' },
+        { x: 44, size: 3.5, dur: 13, delay: -6.5, drift: -18, op: 0.5, depth: 'mid' },
+        { x: 58, size: 4, dur: 11.5, delay: -9.5, drift: 24, op: 0.58, depth: 'mid' },
+        { x: 71, size: 4.5, dur: 10, delay: -4.5, drift: -26, op: 0.65, depth: 'mid' },
+        { x: 84, size: 3.5, dur: 12, delay: -7.5, drift: 18, op: 0.54, depth: 'mid' },
+        { x: 95, size: 4, dur: 11, delay: -2.5, drift: -20, op: 0.6, depth: 'mid' },
+
+        // Near layer (soft blur depth-of-field, slightly larger)
+        { x: 17, size: 6.5, dur: 8.5, delay: -2, drift: 34, op: 0.45, depth: 'near' },
+        { x: 41, size: 6, dur: 9.2, delay: -6, drift: -30, op: 0.4, depth: 'near' },
+        { x: 63, size: 7, dur: 8, delay: -4, drift: 32, op: 0.48, depth: 'near' },
+        { x: 87, size: 6, dur: 9, delay: -1, drift: -28, op: 0.42, depth: 'near' }
+      ];
+
+      snowLayer.innerHTML = flakes
+        .map(
+          (f) =>
+            `<span class="wf-flake wf-flake--${f.depth}" style="left:${f.x}%;width:${f.size}px;height:${f.size}px;--wf-dur:${f.dur}s;animation-delay:${f.delay}s;--wf-drift:${f.drift}px;--wf-op:${f.op};"></span>`
+        )
+        .join('');
+
+      hero.appendChild(snowLayer);
+    }
+
+    // 3. Glacial Spotlight Ring inside #hero-portrait-stage
+    if (stage && !document.getElementById('wf-frost-ring')) {
+      const ring = document.createElement('div');
+      ring.id = 'wf-frost-ring';
+      ring.className = 'wf-frost-ring';
+      ring.style.left = '49%';
+      ring.style.top = '27%';
+      stage.appendChild(ring);
+
+      stage.addEventListener('mousemove', (e: MouseEvent) => {
+        const rect = stage.getBoundingClientRect();
+        const x = ((e.clientX - rect.left) / rect.width) * 100;
+        const y = ((e.clientY - rect.top) / rect.height) * 100;
+        ring.style.left = `${x}%`;
+        ring.style.top = `${y}%`;
+      });
+    }
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', setupWinterFrost);
+  } else {
+    setupWinterFrost();
+  }
+</script>

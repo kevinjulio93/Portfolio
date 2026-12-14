@@ -1,0 +1,103 @@
+/* Winter Frost Minimal — Navidad 2026 Editorial Overlay */
+
+html.winter-frost-mode #hero {
+  background:
+    radial-gradient(circle 460px at 50% 42%, rgba(186, 230, 253, 0.11) 0%, rgba(56, 189, 248, 0.04) 52%, transparent 80%),
+    radial-gradient(ellipse 90% 45% at 50% 100%, rgba(186, 230, 253, 0.06) 0%, transparent 72%),
+    #0e0e10 !important;
+}
+
+html.winter-frost-mode:not(.dark) #hero {
+  background:
+    radial-gradient(circle 460px at 50% 42%, rgba(14, 165, 233, 0.07) 0%, rgba(186, 230, 253, 0.05) 55%, transparent 80%),
+    radial-gradient(ellipse 90% 45% at 50% 100%, rgba(148, 163, 184, 0.06) 0%, transparent 72%),
+    #fdfdfd !important;
+}
+
+html.winter-frost-mode #hero-portrait-stage {
+  filter: drop-shadow(0 -10px 36px rgba(186, 230, 253, 0.14));
+}
+
+html.winter-frost-mode:not(.dark) #hero-portrait-stage {
+  filter: drop-shadow(0 -10px 32px rgba(14, 165, 233, 0.10));
+}
+
+/* Cool Glacial Spotlight Ring */
+.wf-frost-ring {
+  position: absolute;
+  width: 270px;
+  height: 270px;
+  border-radius: 9999px;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  z-index: 28;
+  background: radial-gradient(circle, rgba(186, 230, 253, 0.16) 0%, rgba(56, 189, 248, 0.05) 55%, transparent 74%);
+  border: 1px solid rgba(186, 230, 253, 0.32);
+  box-shadow: 0 0 42px rgba(186, 230, 253, 0.16);
+  mix-blend-mode: screen;
+  transition: left 0.12s ease-out, top 0.12s ease-out;
+}
+
+html.winter-frost-mode:not(.dark) .wf-frost-ring {
+  background: radial-gradient(circle, rgba(56, 189, 248, 0.14) 0%, rgba(14, 165, 233, 0.04) 55%, transparent 74%);
+  border: 1px dashed rgba(14, 165, 233, 0.35);
+  box-shadow: 0 0 32px rgba(56, 189, 248, 0.14);
+  mix-blend-mode: normal;
+}
+
+/* Depth-of-Field Snowfall */
+@keyframes wfSnowFall {
+  0% {
+    transform: translate3d(0, -10vh, 0);
+    opacity: 0;
+  }
+  12% {
+    opacity: var(--wf-op, 0.65);
+  }
+  88% {
+    opacity: var(--wf-op, 0.65);
+  }
+  100% {
+    transform: translate3d(var(--wf-drift, 24px), 105vh, 0);
+    opacity: 0;
+  }
+}
+
+.wf-snow-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 24;
+  overflow: hidden;
+}
+
+.wf-flake {
+  position: absolute;
+  top: -12px;
+  border-radius: 9999px;
+  background: rgba(240, 249, 255, 0.95);
+  box-shadow: 0 0 8px rgba(186, 230, 253, 0.55);
+  will-change: transform, opacity;
+  animation: wfSnowFall var(--wf-dur, 11s) linear infinite;
+}
+
+html.winter-frost-mode:not(.dark) .wf-flake {
+  background: rgba(14, 165, 233, 0.42);
+  box-shadow: 0 0 6px rgba(56, 189, 248, 0.35);
+}
+
+.wf-flake--near {
+  filter: blur(1.2px);
+}
+
+.wf-flake--far {
+  box-shadow: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wf-flake {
+    animation: none;
+    opacity: 0.35;
+    top: 20%;
+  }
+}
